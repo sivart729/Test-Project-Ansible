@@ -1,0 +1,22 @@
+---
+- name: Create Active Directory User
+  hosts: domain_controllers
+  gather_facts: false
+
+  tasks:
+    - name: Ensure AD user account exists
+      microsoft.ad.user:
+        name: "{{ ad_username }}"
+        firstname: "{{ ad_firstname }}"
+        surname: "{{ ad_surname }}"
+        display_name: "{{ ad_firstname }} {{ ad_surname }}"
+        upn: "{{ ad_username }}@corp.local"
+        email: "{{ ad_email }}"
+        password: "{{ ad_password }}"
+        update_password: on_create
+        password_expired: true
+        path: "{{ ad_ou_path | default('CN=Users,DC=corp,DC=local') }}"
+        enabled: true
+        state: present
+      register: user_creation
+
