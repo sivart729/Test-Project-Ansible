@@ -1,6 +1,6 @@
 ---
 - name: Create Active Directory User
-  hosts: domain_controllers
+  hosts: all
   gather_facts: false
 
   tasks:
