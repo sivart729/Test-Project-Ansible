@@ -1,6 +1,7 @@
 ---
 - name: Create Active Directory User
   hosts: all
+  become_flags: logon_type=new_credentials logon_flags=netcredentials_only
   gather_facts: false
 
   tasks:
