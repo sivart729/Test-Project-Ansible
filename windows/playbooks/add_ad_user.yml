@@ -2,11 +2,6 @@
 - name: Create Active Directory User
   hosts: all
   gather_facts: false
-  vars:
-    become: true
-    become_method: runas
-    become_user: Administrator
-    become_flags: logon_type=new_credentials logon_flags=netcredentials_only
 
   tasks:
     - name: Ensure AD user account exists
