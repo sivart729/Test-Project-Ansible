@@ -1,6 +1,9 @@
 ---
 - name: Create Active Directory User
   hosts: all
+  ansible_become: true
+  ansible_become_method: run_as
+  ansible_become_user: Administrator
   become_flags: logon_type=new_credentials logon_flags=netcredentials_only
   gather_facts: false
 
