@@ -6,7 +6,7 @@
   tasks:
     - name: Ensure AD user account exists
       microsoft.ad.user:
-        username: "{{ ad_username }}"
+        name: "{{ ad_username }}"
         firstname: "{{ ad_firstname }}"
         surname: "{{ ad_surname }}"
         display_name: "{{ ad_firstname }} {{ ad_surname }}"
