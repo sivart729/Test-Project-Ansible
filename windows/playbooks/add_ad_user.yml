@@ -10,11 +10,11 @@
         firstname: "{{ ad_firstname }}"
         surname: "{{ ad_surname }}"
         display_name: "{{ ad_firstname }} {{ ad_surname }}"
-        upn: "{{ ad_username }}"@dynabrade.com
+        upn: "{{ ad_username }}@dynabrade.com"
         email: "{{ ad_email }}"
         password: "{{ ad_password }}"
         update_password: on_create
-        password_expired: true
+        password_expired: false
         path: "{{ ad_ou_path | default('CN=Users,DC=corp,DC=local') }}"
         enabled: true
         state: present
