@@ -1,0 +1,11 @@
+---
+- name: Remove a user
+  hosts: all
+  gather_facts: false
+  vars:
+    username: "sam"
+  tasks:
+    - name: "Remove user {{ username }}"
+      win_user:
+        name: "{{ username }}"
+        state: absent

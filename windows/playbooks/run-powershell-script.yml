@@ -1,0 +1,14 @@
+---
+- name: Run PowerShell script
+  hosts: all
+  collections:
+    - ansible.windows
+  gather_facts: false
+  tasks:
+  - name: Copy the PowerShell script
+    ansible.windows.win_copy:
+      src: files/hello.ps1
+      dest: C:\Windows\Temp\hello.ps1
+
+  - name: Run the PowerShell script
+    ansible.windows.win_shell: C:\Windows\Temp\hello.ps1 >> C:\Windows\Temp\output.txt

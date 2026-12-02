@@ -1,0 +1,18 @@
+---
+- name: Get disk facts
+  hosts: all
+  tasks:
+    - name: Get all disk facts
+      win_disk_facts:
+
+    - name: Output the first disk size
+      debug:
+        var: ansible_facts.disks[0].size
+
+    - name: Make the first system disk size human-readable
+      debug:
+        msg: '{{ disksize_gb }} vs. {{ disksize_gb_human }}'
+      vars:
+        disk: '{{ ansible_facts.disks|selectattr("system_disk")|first }}'
+        disksize_gb_human: '{{ disk.size|filesizeformat }}'
+        disksize_gb: '{{ (disk.size/1000|pow(3))|round|int }}'

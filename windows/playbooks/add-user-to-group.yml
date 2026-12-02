@@ -1,0 +1,20 @@
+---
+- name: Add student and make admin
+  hosts: all
+  gather_facts: false
+  vars:
+    username: "student"
+    password: "Ansibler0cks!"
+  tasks:
+  - name: "Add user {{ username }}"
+    win_user:
+      name: "{{ username }}"
+      password: "{{ password }}"
+      state: present
+  - name: Ensure Administrators group membership
+    win_group_membership:
+      name: Administrators
+      members:
+      - Administrator
+      - student
+      state: present

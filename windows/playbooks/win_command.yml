@@ -1,0 +1,16 @@
+---
+- name: Run command
+  hosts: all
+  # become: true
+  gather_facts: false
+  vars:
+    cmd: "date"
+
+  tasks:
+    - name: Run command
+      ansible.windows.win_shell: "{{ cmd }}"
+      register: cmd_result
+
+    - name: Print result
+      ansible.builtin.debug:
+        msg: "{{ cmd_result }}"
